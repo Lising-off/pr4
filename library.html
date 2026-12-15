@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Практическая работа №4 — Формы, перехват и всплытие</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; max-width: 1000px; margin: 0 auto; }
+    table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th[data-sort] { cursor: pointer; background: #f0f0f0; }
+    .hidden { display: none; }
+    .top { color: #d97706; font-weight: bold; }
+    .error { color: red; font-size: 14px; margin-top: 5px; }
+    .message { padding: 10px; margin: 10px 0; background: #eef; border: 1px solid #99c; }
+    #auth { margin-bottom: 15px; padding: 10px; background: #eef; display: flex; justify-content: space-between; align-items: center; }
+    #login, #add-form { margin-bottom: 15px; padding: 15px; border: 1px solid #999; background: #fafafa; }
+    footer { margin-top: 30px; color: #666; padding-top: 10px; border-top: 1px solid #eee; }
+    .controls { margin: 10px 0; display: flex; gap: 10px; }
+    input, select, button { padding: 5px 10px; }
+    .form-row { margin-bottom: 10px; }
+    .form-row label { display: inline-block; width: 120px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Библиотека колледжа</h1>
+    <div id="auth"></div>
+
+    <form id="login-form" class="hidden">
+      <div class="form-row">
+        <label>Логин:</label>
+        <input type="text" name="login" placeholder="anna">
+      </div>
+      <div class="form-row">
+        <label>Пароль:</label>
+        <input type="password" name="password" placeholder="123">
+      </div>
+      <button type="submit">Войти</button>
+      <div id="login-error" class="error"></div>
+    </form>
+
+    <div id="action-message" class="message hidden"></div>
+  </header>
+
+  <main>
+    <h2>Каталог книг</h2>
+    <div class="controls">
+      <input type="text" id="q" placeholder="Поиск по названию или автору...">
+      <select id="genre-filter">
+        <option value="">Все жанры</option>
+        <option value="Роман">Роман</option>
+        <option value="Повесть">Повесть</option>
+        <option value="Фантастика">Фантастика</option>
+        <option value="Антиутопия">Антиутопия</option>
+      </select>
+    </div>
+
+    <table id="catalog">
+      <thead>
+        <tr>
+          <th data-sort="id">ID</th>
+          <th data-sort="title">Название</th>
+          <th>Автор</th>
+          <th data-sort="year">Год</th>
+          <th>Жанр</th>
+          <th data-sort="rating">Рейтинг</th>
+          <th>Действие</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h3>Добавить книгу</h3>
+    <form id="add-form">
+      <div class="form-row">
+        <label>Название:</label>
+        <input type="text" name="title">
+      </div>
+      <div class="form-row">
+        <label>Автор:</label>
+        <input type="text" name="author">
+      </div>
+      <div class="form-row">
+        <label>Год:</label>
+        <input type="number" name="year">
+      </div>
+      <div class="form-row">
+        <label>Жанр:</label>
+        <select name="genre">
+          <option value="Роман">Роман</option>
+          <option value="Повесть">Повесть</option>
+          <option value="Фантастика">Фантастика</option>
+          <option value="Антиутопия">Антиутопия</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Рейтинг:</label>
+        <input type="number" name="rating" step="0.1" min="0" max="5" value="4.5">
+      </div>
+      <button type="submit">Добавить</button>
+      <div id="add-error" class="error"></div>
+    </form>
+
+    <h2>Мои книги</h2>
+    <ul id="my-list"></ul>
+
+    <h3>История</h3>
+    <ul id="history"></ul>
+  </main>
+
+  <footer>© <span id="year">2000</span></footer>
+
+  <template id="my-book-tpl">
+    <li>
+      <span class="title"></span> — взята <span class="date"></span>
+    </li>
+  </template>
+
+  <script src="data.js"></script>
+  <script src="library.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
